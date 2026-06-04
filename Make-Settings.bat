@@ -1,6 +1,6 @@
 set BASE_DIR=%~dp0
 set EXOMIZER=C:\jac\system\Windows\Tools\FIL\Exomizer\win32\exomizer.exe
-set MADS=C:\jac\system\Atari800\Tools\ASM\MADS\mads.exe
+set MADS=C:\jac\system\Atari800\Tools\ASM\MADS\bin\windows_x86_64\mads.exe
 set MAGICK="C:\Program Files\ImageMagick-7.1.0-Q16-HDRI\magick.exe"
 set WINRAR=C:\jac\system\Windows\Tools\FIL\WinRAR\winrar.exe
 
