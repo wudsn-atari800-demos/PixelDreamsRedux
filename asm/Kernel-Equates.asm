@@ -117,6 +117,10 @@ cart	= $bffc	;$00 for cartridges
 cartfg	= $bffd	;Bit 7: diagnostic cart, jump to (CARTAD) with initilization; Bit 2: call (CARTAD) then (CARTCS), otherwise only (CARTAD) is called, Bit 1: Boot peripherals
 cartad	= $bffa ;Init address
 
+CARTFG_DIAGNOSTIC_CART = $80		;Flag value: Directly jump via CARTAD during RESET.
+CARTFG_START_CART = $04			;Flag value: Jump via CARTAD and then via CARTCS.
+CARTFG_BOOT = $01			;Flag value: Boot peripherals, then start the module.
+
 ; GTIA
 gtia	= $d000
 hposp0	= $d000
