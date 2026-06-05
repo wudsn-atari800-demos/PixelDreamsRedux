@@ -5,8 +5,8 @@
 
 ; Features Flags
 .ifndef ACTIVE_CARTRIDGE_TYPE
-;	ACTIVE_CARTRIDGE_TYPE = cartridge_type.atarimax_1mb
-	ACTIVE_CARTRIDGE_TYPE = cartridge_type.megacart_2mb
+	ACTIVE_CARTRIDGE_TYPE = cartridge_type.atarimax_1mb
+;	ACTIVE_CARTRIDGE_TYPE = cartridge_type.megacart_2mb
 .endif
 
 
@@ -299,6 +299,14 @@ loop	lda #9
 	.endp				; End of main
 
 	m_info main
+
+;       Trampoline for Old AtariMax with start bank 127
+	org $bff4
+	.proc powerup_fallthrough
+	lda $d500			;Dummy, will never be excuted, see bank 0
+	jmp bootloader			; Start main bank
+	.endp
+
 	org cartcs			; End of main bank 
 	.byte a($0000),$00,$00,a(bootloader)
 
@@ -477,9 +485,19 @@ loop	lda #9
 	m_align_next_bank $00
 
 	.local lyrics_blocks
-	ins "../gfx/gr8/lyrics.pic"	;$2710 bytes
+	
+	.if cart_bank_size = $4000
+	ins "../gfx/gr8/lyrics.pic"		;$2710 bytes
+	.else
+	ins "../gfx/gr8/lyrics.pic",+$0000,$2000
+	m_align_next_bank
+	ins "../gfx/gr8/lyrics.pic",+$2000,$0710
+	.align $1000
+	.endif
+
 	.endl
 	m_info lyrics_blocks
+
 
 ;----------------------------------------------------------------------
 
@@ -538,16 +556,32 @@ loop	lda #9
 	.error "Undefined sound quality."
 	.endif
 
-; TODO: For Old AtariMax with
-;	org $bff4
-;
-;	.proc powerup
-;	lda $d500			;Activate bank 0
-;	jmp *				;Dummy, will never be excuted, see bank 0
-;	.endp
-;
-;	org $bffa			;Cartridge control block
-;	.word powerup                   ;CARTCS
-;	.byte 0                         ;CART
-;	.byte CARTFG_START_CART         ;CARTFG
-;	.word powerup                   ;CARTAD
+	.if ACTIVE_CARTRIDGE_TYPE = cartridge_type.atarimax_1mb
+	
+	.rept 3
+	opt f-
+	org cart_start
+	opt f+
+	m_align $2000
+	.endr
+
+	opt f-
+	org cart_start
+	opt f+
+
+;       For Old AtariMax with start bank 127
+	org $bff4
+
+	.proc powerup
+	lda $d500			;Activate bank 0
+	jmp *				;Dummy, will never be excuted, see bank 0
+	.endp
+
+	org cartcs			;Cartridge control block
+	.word powerup                   ;CARTCS
+	.byte 0                         ;CART
+	.byte CARTFG_START_CART         ;CARTFG
+	.word powerup                   ;CARTAD
+	
+	.endif
+

@@ -47,7 +47,11 @@ outro_02_mask_buffer  = $d800	; $2000 bytes, to $f7ff
 		.endr
 		.echo "Bank ",?cart_bank_number," ends at ",*-1,"."
 	.else
-		.echo "Bank ",?cart_bank_number," ends at ",*-1,". No padding required."
+		.if *=cart_end
+			.echo "Bank ",?cart_bank_number," ends at ",*-1,". No padding required."
+		.else
+			.error "Bank ",?cart_bank_number," ends at ",*-1,". Cartridge space exceeded."
+		.endif
 	.endif
 
 	.endm
