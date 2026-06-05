@@ -23,7 +23,13 @@ copy_irq
 	mwa #sound_block_start irq.sound_ptr
 	
 	mva #$40 audctl		; Enable 1.77 MhZ mode for channel 1
-	mva #107 audf1		; 16.888 kHz
+	.if ACTIVE_SOUND_QUALITY = sound_quality.full
+	lda #107		; 16.388 kHz
+	.else.
+	lda #215		; 8.194 kHz
+	.endif
+
+	sta audf1
 	sta stimer		; Start timers
 	mva #$01 irqen		; Enable 1st POKEY timer
 	cli
@@ -35,8 +41,14 @@ copy_irq
 irq_ram
 	.proc irq,irq_zp
 	pha
+	.if ACTIVE_CARTRIDGE_TYPE = cartridge_type.atarimax_1mb
+bank_number = *+1
+	sta cart_bank
+	.else
 bank_number = *+1
 	mva #$ff cart_bank
+	.endif
+
 sound_ptr = *+1
 	lda $ffff
 sound_chip_base_left = *+1
@@ -49,8 +61,14 @@ sound_chip_base_left = *+1
 
 return
 
+	.if ACTIVE_CARTRIDGE_TYPE = cartridge_type.atarimax_1mb
+main_bank = *+1
+	sta cart_bank
+	.else
 main_bank = *+1
 	mva #$00 cart_bank
+	.endif
+
 	mva #$00 irqen
 	mva #$01 irqen
 
