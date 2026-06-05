@@ -12,16 +12,6 @@ main_sm_size = 200*40		; 200*40 = 8000 ($1f40) bytes
 outro_02_buffer = $3000		; $2000 bytes, to $4fff
 outro_02_mask_buffer  = $d800	; $2000 bytes, to $f7ff
 
-.enum cartridge_type
-   atarimax_1mb = 42
-   megacart_2mb = 64
-.ende
-
-.ifndef ACTIVE_CARTRIDGE_TYPE
-;	ACTIVE_CARTRIDGE_TYPE = cartridge_type.atarimax_1mb
-	ACTIVE_CARTRIDGE_TYPE = cartridge_type.megacart_2mb
-.endif
-
 .if ACTIVE_CARTRIDGE_TYPE = cartridge_type.atarimax_1mb
 	icl "PixelDreamsRedux-Globals-Type-42.asm"
 .elseif ACTIVE_CARTRIDGE_TYPE = cartridge_type.megacart_2mb
