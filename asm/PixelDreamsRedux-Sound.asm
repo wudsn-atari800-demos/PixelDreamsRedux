@@ -23,7 +23,7 @@ copy_irq
 	mwa #sound_block_start irq.sound_ptr
 	
 	mva #$40 audctl		; Enable 1.77 MhZ mode for channel 1
-	mva #107 audf1
+	mva #107 audf1		; 16.888 kHz
 	sta stimer		; Start timers
 	mva #$01 irqen		; Enable 1st POKEY timer
 	cli
