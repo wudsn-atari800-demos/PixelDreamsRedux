@@ -338,9 +338,8 @@ loop	lda #9
 	.endif
 	.endm
 
+	// Aligns for desktop must be outside of the .LOCAL block.
 	.local desktop_blocks
-
-
 
 	.local desktop_01
 	ins "../gfx/gr8/desktop-01.pic"
@@ -352,6 +351,7 @@ loop	lda #9
 	.endl
 	m_align_pic_2000
 	
+	// Mega bank
 	m_align_next_bank $00
 	.local desktop_03
 	ins "../gfx/gr8/desktop-03.pic"
@@ -373,6 +373,7 @@ loop	lda #9
 	.endl
 	m_align $1000
 	
+	// Mega bank
 	m_align_next_bank $00
 	.local desktop_07
 	ins "../gfx/gr8/desktop-07.pic"
@@ -394,6 +395,7 @@ loop	lda #9
 	.end
 	m_align $1000
 	
+	// Mega bank
 	m_align_next_bank $00
 	.local desktop_11
 	ins "../gfx/gr8/desktop-11.pic"
