@@ -34,6 +34,7 @@ outro_02_mask_buffer  = $d800	; $2000 bytes, to $f7ff
 
 	.endm	
 
+	; Only used in m_align_next_bank
 	.macro m_pad_current_bank
 	.if *<cart_end
 		.if *=cart_start
@@ -48,9 +49,7 @@ outro_02_mask_buffer  = $d800	; $2000 bytes, to $f7ff
 	.else
 		.echo "Bank ",?cart_bank_number," ends at ",*-1,". No padding required."
 	.endif
-	opt f-
-	org cart_start
-	opt f+
+
 	.endm
 
 	.macro m_align_next_bank
