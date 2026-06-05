@@ -1,18 +1,33 @@
 ;	@com.wudsn.ide.lng.outputfileextension=.rom
 	icl "Kernel-Equates.asm"
-	icl "PixelDreamsRedux-Globals.asm"
+	icl "PixelDreamsRedux-Cartridge-Definitions.asm"
 	icl "PixelDreamsRedux-Sound-Definitions.asm"
 
-	.def alignment_mode
+; Features Flags
+.ifndef ACTIVE_CARTRIDGE_TYPE
+;	ACTIVE_CARTRIDGE_TYPE = cartridge_type.atarimax_1mb
+	ACTIVE_CARTRIDGE_TYPE = cartridge_type.megacart_2mb
+.endif
 
-; Features
+
 .ifndef ACTIVE_SOUND_QUALITY
-ACTIVE_SOUND_QUALITY = sound_quality.full
+	.if	ACTIVE_CARTRIDGE_TYPE = cartridge_type.megacart_2mb
+		ACTIVE_SOUND_QUALITY = sound_quality.full
+	.else
+		ACTIVE_SOUND_QUALITY = sound_quality.half
+	.endif
 .endif
 
 .ifndef ACTIVE_SOUND_MODE
-ACTIVE_SOUND_MODE = sound_mode.covox
+	ACTIVE_SOUND_MODE = sound_mode.covox
 .endif
+
+; Global variables, partly depending on the features.
+
+	icl "PixelDreamsRedux-Globals.asm"
+
+; Activate errors if alignment fails.
+	.def alignment_mode
 
 ; Zeropage
 p1	= $80	;Word
@@ -22,20 +37,18 @@ x1	= $86	;Byte
 x2	= $87	;Byte
 sound_chip_base = $88 ;Word, set by desktop, used by sound
 
-main_bank = $90
-
 irq_zp	= $b0	;$38 bytes
 
 ; Main screen is 180/5/10/5
 sm_width = 40
-sm	= main_sm		; 102*40 byte per 4k block, 194 lines total
-sm2	= sm+102*sm_width
+sm	 = main_sm		; 102*40 byte per 4k block, 194 lines total
+sm2	 = sm+102*sm_width
 
 ;----------------------------------------------------------------------
 
 	m_start_first_bank
 	
-	.byte "Pixel Dreams Redux - Bohemian Grove and JAC! - Version 2024-12-29",13,10,0
+	.byte "Pixel Dreams Redux - Bohemian Grove and JAC! - Version 2026-06-05",13,10,0
 
 	.proc bootloader
 	sei
@@ -44,6 +57,11 @@ sm2	= sm+102*sm_width
 
 	mwa #main_rom p1	; Copy main to RAM.
 	mwa #main p2
+
+	.if .len main > cart_bank_size
+	.error "Size ",.len main," of main exceeds the cartidge bank size ",cart_bank_size
+	.endif
+	
 	ldx #>[.len main+$ff]
 	ldy #0
 loop	lda (p1),y
@@ -303,11 +321,21 @@ loop	lda #9
 
 	.local desktop_blocks
 
+	.macro m_align_desktop_pic
+	// Only two pictures per bank?
+	.if cart_bank_size = $2000
+		m_align_next_bank $00
+	.else
+		m_align $1000
+	.endif
+	.endm
+
 	.local desktop_01
 	ins "../gfx/gr8/desktop-01.pic"
 	m_align $2000
 	.endl
 
+	;TODO m_align_next_bank $00
 	.local desktop_02
 	ins "../gfx/gr8/desktop-02.pic"
 	m_align $2000
@@ -321,7 +349,8 @@ loop	lda #9
 	.local desktop_04
 	ins "../gfx/gr8/desktop-04.pic"
 	.endl
-	m_align $1000
+
+	m_align_desktop_pic
 	.local desktop_05
 	ins "../gfx/gr8/desktop-05.pic"
 	.endl
@@ -339,7 +368,8 @@ loop	lda #9
 	.local desktop_08
 	ins "../gfx/gr8/desktop-08.pic"
 	.endl
-	m_align $1000
+
+	m_align_desktop_pic
 	.local desktop_09
 	ins "../gfx/gr8/desktop-09.pic"
 	.endl
@@ -361,6 +391,16 @@ loop	lda #9
 	m_align_next_bank $00
 
 	.local intro_blocks
+
+	.macro m_align_intro_pic
+	// Only one picture per bank?
+	.if cart_bank_size = $2000
+		m_align_next_bank $00
+	.else
+		m_align $2000
+	.endif
+
+	.endm
 
 	.local intro_01
 	ins "../gfx/gr8/intro-01.pic"
@@ -489,3 +529,17 @@ loop	lda #9
 	.else
 	.error "Undefined sound quality."
 	.endif
+
+; TODO: For Old AtariMax with
+;	org $bff4
+;
+;	.proc powerup
+;	lda $d500			;Activate bank 0
+;	jmp *				;Dummy, will never be excuted, see bank 0
+;	.endp
+;
+;	org $bffa			;Cartridge control block
+;	.word powerup                   ;CARTCS
+;	.byte 0                         ;CART
+;	.byte CARTFG_START_CART         ;CARTFG
+;	.word powerup                   ;CARTAD
