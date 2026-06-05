@@ -1,4 +1,6 @@
 Silly Venture 2k24 WE
 
-1: "PixelDreamsRedux-MegaCart-2-MB-COVOX" from "PixelDreamsRedux-MegaCart-2-MB-COVOX" in "PixelDreamsRedux-MegaCart-2-MB-COVOX.car"
-2: "PixelDreamsRedux-MegaCart-2-MB-POKEY" from "PixelDreamsRedux-MegaCart-2-MB-POKEY" in "PixelDreamsRedux-MegaCart-2-MB-POKEY.car"
+1: "PixelDreamsRedux-Atarimax-1-MB-COVOX" from "PixelDreamsRedux-Atarimax-1-MB-COVOX" in "PixelDreamsRedux-Atarimax-1-MB-COVOX.car"
+2: "PixelDreamsRedux-Atarimax-1-MB-POKEY" from "PixelDreamsRedux-Atarimax-1-MB-POKEY" in "PixelDreamsRedux-Atarimax-1-MB-POKEY.car"
+3: "PixelDreamsRedux-MegaCart-2-MB-COVOX" from "PixelDreamsRedux-MegaCart-2-MB-COVOX" in "PixelDreamsRedux-MegaCart-2-MB-COVOX.car"
+4: "PixelDreamsRedux-MegaCart-2-MB-POKEY" from "PixelDreamsRedux-MegaCart-2-MB-POKEY" in "PixelDreamsRedux-MegaCart-2-MB-POKEY.car"
