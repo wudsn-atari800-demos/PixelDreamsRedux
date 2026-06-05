@@ -344,28 +344,30 @@ loop	lda #9
 
 	.local desktop_01
 	ins "../gfx/gr8/desktop-01.pic"
-	m_align_pic_2000
 	.endl
+	m_align_pic_2000
 
 	.local desktop_02
 	ins "../gfx/gr8/desktop-02.pic"
-	m_align_pic_2000
 	.endl
+	m_align_pic_2000
 	
 	m_align_next_bank $00
 	.local desktop_03
 	ins "../gfx/gr8/desktop-03.pic"
 	.endl
 	m_align $1000
+
 	.local desktop_04
 	ins "../gfx/gr8/desktop-04.pic"
-	m_align_pic_1000
 	.endl
+	m_align_pic_1000
 
 	.local desktop_05
 	ins "../gfx/gr8/desktop-05.pic"
 	.endl
 	m_align $1000
+	
 	.local desktop_06
 	ins "../gfx/gr8/desktop-06.pic"
 	.endl
@@ -376,15 +378,17 @@ loop	lda #9
 	ins "../gfx/gr8/desktop-07.pic"
 	.endl
 	m_align $1000
+
 	.local desktop_08
 	ins "../gfx/gr8/desktop-08.pic"
-	m_align_pic_1000
 	.endl
+	m_align_pic_1000
 
 	.local desktop_09
 	ins "../gfx/gr8/desktop-09.pic"
 	.endl
 	m_align $1000
+
 	.local desktop_10
 	ins "../gfx/gr8/desktop-10.pic"
 	.end
