@@ -321,7 +321,7 @@ loop	lda #9
 
 	.local desktop_blocks
 
-	.macro m_align_desktop_pic
+	.macro m_align_desktop_pic_1000
 	// Only two pictures per bank?
 	.if cart_bank_size = $2000
 		m_align_next_bank $00
@@ -330,15 +330,23 @@ loop	lda #9
 	.endif
 	.endm
 
+	.macro m_align_desktop_pic_2000
+	// Only one pictures per bank?
+	.if cart_bank_size = $2000
+		m_align_next_bank $00
+	.else
+		m_align $2000
+	.endif
+	.endm
+	
 	.local desktop_01
 	ins "../gfx/gr8/desktop-01.pic"
-	m_align $2000
+	m_align_desktop_pic_2000
 	.endl
 
-	;TODO m_align_next_bank $00
 	.local desktop_02
 	ins "../gfx/gr8/desktop-02.pic"
-	m_align $2000
+	m_align_desktop_pic_2000
 	.endl
 	
 	m_align_next_bank $00
@@ -348,9 +356,9 @@ loop	lda #9
 	m_align $1000
 	.local desktop_04
 	ins "../gfx/gr8/desktop-04.pic"
+	m_align_desktop_pic_1000
 	.endl
 
-	m_align_desktop_pic
 	.local desktop_05
 	ins "../gfx/gr8/desktop-05.pic"
 	.endl
@@ -367,9 +375,9 @@ loop	lda #9
 	m_align $1000
 	.local desktop_08
 	ins "../gfx/gr8/desktop-08.pic"
+	m_align_desktop_pic_1000
 	.endl
 
-	m_align_desktop_pic
 	.local desktop_09
 	ins "../gfx/gr8/desktop-09.pic"
 	.endl
