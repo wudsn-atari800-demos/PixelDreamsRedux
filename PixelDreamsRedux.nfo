@@ -12,7 +12,7 @@ Info:    Requires PAL
          Requires 2 MB MegaCart
          Requires COVOX
          Mono
-         Version 2024-12-02
+         Version 2026-06-05
 
 On the EmuTOS screen, you can press
 SELECT to select the address for the
@@ -25,6 +25,8 @@ then loop automatically.
 The COVOX version uses 8-bit samples.
 The POKEY version uses 4-bit samples.
 The sample replay rate is 16 kHz.
+The samples are played only mono,
+i.e. on the first/left channel.
 
 References:
 - https://demozoo.org/productions/

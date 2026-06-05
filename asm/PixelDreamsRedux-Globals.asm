@@ -8,27 +8,27 @@ desktop_base = $4000		;2x$400 = $8000 bytes
 lyrics_block_buffer = $5000	; 10*10*40 = 4000 bytes
 main_sm = $6010	
 main_sm_size = 200*40		; 200*40 = 8000 ($1f40) bytes
-outro_02_buffer = $3000		; $2000 bytes
-outro_02_mask_buffer  = $d800	; $2000 bytes
 
-desktop_start_bank_number  = $05
-intro_start_bank_number    = $09
-pictures_start_bank_number = $0b
-lyrics_start_bank_number   = $0d
-outro_start_bank_number    = $0e
+outro_02_buffer = $3000		; $2000 bytes, to $4fff
+outro_02_mask_buffer  = $d800	; $2000 bytes, to $f7ff
 
-;+---------------------------------------------------------------------------+
-;| Type 64: MegaCart 2 MB cartridge                                          |
-;+---------------------------------------------------------------------------+
-;
-; A bank-switched cartridge that occupies 16 KB of address space between
-; $8000 and $BFFF. It is controlled by a byte written to $D500-$D5FF. Bits 0-6
-; select one of 128 available banks, bit 7 disables the cartridge.
+.enum cartridge_type
+   atarimax_1mb = 42
+   megacart_2mb = 64
+.ende
 
-cart_size = $4000
-cart_start = $8000
-cart_end = cart_start+cart_size
-cart_bank = $d500	;+bank number to activate bank
+.ifndef ACTIVE_CARTRIDGE_TYPE
+;	ACTIVE_CARTRIDGE_TYPE = cartridge_type.atarimax_1mb
+	ACTIVE_CARTRIDGE_TYPE = cartridge_type.megacart_2mb
+.endif
+
+.if ACTIVE_CARTRIDGE_TYPE = cartridge_type.atarimax_1mb
+	icl "PixelDreamsRedux-Globals-Type-42.asm"
+.elseif ACTIVE_CARTRIDGE_TYPE = cartridge_type.megacart_2mb
+	icl "PixelDreamsRedux-Globals-Type-64.asm"
+.else
+	.error "Unsupported cartridge type ",ACTIVE_CARTRIDGE_TYPE
+.endif
 
 ?cart_bank_number = 0
 

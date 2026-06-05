@@ -106,6 +106,8 @@ dc = $0f
 
 	.proc data_stream
 	
+main_bank = sound.irq.main_bank
+
 	.proc get_block		; IN: <A>=bank, <X>=>size, <Y>=<size, <p1>=from, <p2>=to
 	sei
 	sta main_bank

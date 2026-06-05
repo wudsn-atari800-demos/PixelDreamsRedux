@@ -11,7 +11,14 @@ copy_irq
 	mva irq_ram,x irq,x
 	dex
 	bpl copy_irq
-	mwa sound_chip_base irq.sound_chip_base
+	
+	lda sound_chip_base
+	sta irq.sound_chip_base_left
+;	sta irq.sound_chip_base_right
+	lda sound_chip_base+1
+	sta irq.sound_chip_base_left+1
+;	sta irq.sound_chip_base_right+1
+
 	mva #sound_start_bank_number irq.bank_number
 	mwa #sound_block_start irq.sound_ptr
 	
@@ -32,20 +39,18 @@ bank_number = *+1
 	mva #$ff cart_bank
 sound_ptr = *+1
 	lda $ffff
-sound_chip_base = *+1
+sound_chip_base_left = *+1
 	sta $ffff
-;	.if ACTIVE_SOUND_MODE=sound_mode.covox
-;	sta covox
-;	.elseif ACTIVE_SOUND_MODE=sound_mode.pokey
-;	sta audc1
-;	.else
-;	.error "Undefined sound mode."
-;	.endif
+;sound_chip_base_right = *+1	;Pity there are not enough cycles to also set the right channel.
+;	sta $ffff
 
 	inc sound_ptr
 	beq next_page
+
 return
-	mva main_bank cart_bank
+
+main_bank = *+1
+	mva #$00 cart_bank
 	mva #$00 irqen
 	mva #$01 irqen
 
