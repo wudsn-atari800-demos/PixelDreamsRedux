@@ -22,3 +22,9 @@ cart_bank_size = $2000
 cart_start = $a000
 cart_end = cart_start+cart_bank_size
 cart_bank = $d500	;+bank number to activate bank
+
+.macro m_sta_cart_bank
+	sta cart_bank_lo
+cart_bank_lo = *+1
+	sta cart_bank
+.endm

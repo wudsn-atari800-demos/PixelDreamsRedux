@@ -17,4 +17,8 @@ outro_start_bank_number    = $0e
 cart_bank_size = $4000
 cart_start = $8000
 cart_end = cart_start+cart_bank_size
-cart_bank = $d500	;+bank number to activate bank
+cart_bank = $d500	;store bank number to activate bank
+
+.macro m_sta_cart_bank
+	sta cart_bank
+.endm
