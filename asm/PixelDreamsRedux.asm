@@ -441,7 +441,7 @@ loop	lda #9
 	.local main_01
 	ins "../gfx/gr10/main-01.pic"
 	.endl
-	m_align $2000
+	m_align_pic_2000
 	m_info main_01
 
 	.local main_02
@@ -455,7 +455,7 @@ loop	lda #9
 	.local main_03
 	ins "../gfx/gr10/main-03.pic"
 	.endl
-	m_align $2000
+	m_align_pic_2000
 	m_info main_03
 
 	.local main_04
@@ -485,7 +485,7 @@ loop	lda #9
 	.local outro_01
 	ins "../gfx/gr8/outro-01.pic"	;$1f40 bytes
 	.endl
-	m_align $2000
+	m_align_pic_2000
 
 	.local outro_02
 	ins "../gfx/gr8/outro-02.pic"	;$1f40 bytes
