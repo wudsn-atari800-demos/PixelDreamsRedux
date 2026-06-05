@@ -4,6 +4,8 @@
 ;	(c) 2024 by JAC! for Silly Venture 2k24 WE
 ;
 ;	.def alignment_mode should be used by default in parent program 
+;
+;	@com.wudsn.ide.lng.mainsourcefile=PixelDreamsRedux.asm
 
 	.enum opcode
 adc_imm	= $69
