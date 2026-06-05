@@ -319,9 +319,17 @@ loop	lda #9
 ;----------------------------------------------------------------------
 	m_align_next_bank $00
 
-	.local desktop_blocks
+	.macro m_align_pic_2000
+	// Only one picture per bank?
+	.if cart_bank_size = $2000
+		m_align_next_bank $00
+	.else
+		m_align $2000
+	.endif
 
-	.macro m_align_desktop_pic_1000
+	.endm
+
+	.macro m_align_pic_1000
 	// Only two pictures per bank?
 	.if cart_bank_size = $2000
 		m_align_next_bank $00
@@ -330,23 +338,18 @@ loop	lda #9
 	.endif
 	.endm
 
-	.macro m_align_desktop_pic_2000
-	// Only one pictures per bank?
-	.if cart_bank_size = $2000
-		m_align_next_bank $00
-	.else
-		m_align $2000
-	.endif
-	.endm
-	
+	.local desktop_blocks
+
+
+
 	.local desktop_01
 	ins "../gfx/gr8/desktop-01.pic"
-	m_align_desktop_pic_2000
+	m_align_pic_2000
 	.endl
 
 	.local desktop_02
 	ins "../gfx/gr8/desktop-02.pic"
-	m_align_desktop_pic_2000
+	m_align_pic_2000
 	.endl
 	
 	m_align_next_bank $00
@@ -356,7 +359,7 @@ loop	lda #9
 	m_align $1000
 	.local desktop_04
 	ins "../gfx/gr8/desktop-04.pic"
-	m_align_desktop_pic_1000
+	m_align_pic_1000
 	.endl
 
 	.local desktop_05
@@ -375,7 +378,7 @@ loop	lda #9
 	m_align $1000
 	.local desktop_08
 	ins "../gfx/gr8/desktop-08.pic"
-	m_align_desktop_pic_1000
+	m_align_pic_1000
 	.endl
 
 	.local desktop_09
@@ -400,26 +403,16 @@ loop	lda #9
 
 	.local intro_blocks
 
-	.macro m_align_intro_pic
-	// Only one picture per bank?
-	.if cart_bank_size = $2000
-		m_align_next_bank $00
-	.else
-		m_align $2000
-	.endif
-
-	.endm
-
 	.local intro_01
 	ins "../gfx/gr8/intro-01.pic"
 	.endl
-	m_align $2000
+	m_align_pic_2000
 	m_info intro_01
 
 	.local intro_02
 	ins "../gfx/gr8/intro-02.pic"
 	.endl
-	m_align $2000
+	m_align_pic_2000
 	m_info intro_02
 
 	m_align_next_bank $00
@@ -427,13 +420,13 @@ loop	lda #9
 	.local intro_03
 	ins "../gfx/gr8/intro-03.pic"
 	.endl
-	m_align $2000
+	m_align_pic_2000
 	m_info intro_03
 
 	.local intro_04
 	ins "../gfx/gr8/intro-04.pic"
 	.endl
-	m_align $2000
+	m_align_pic_2000
 	m_info intro_04
 
 	.endl
@@ -441,6 +434,7 @@ loop	lda #9
 ;----------------------------------------------------------------------
 
 	m_align_next_bank $00
+
 
 	.local pictures_blocks
 
